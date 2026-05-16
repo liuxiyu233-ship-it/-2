@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中医综合能力测评</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --primary: #2c5f4a;
+    --primary-light: #3a7d60;
+    --primary-dark: #1e4035;
+    --accent: #c49a6c;
+    --accent-light: #e8d5b7;
+    --text: #2d2a26;
+    --text-secondary: #6b6560;
+    --text-light: #999490;
+    --border: #e5ddd3;
+    --danger: #c44d4d;
+    --danger-light: #fdf0f0;
+    --success: #3a7d60;
+    --success-light: #f0faf5;
+    --tag-bg: #f5f0e8;
+    --shadow: 0 2px 12px rgba(44,95,74,0.08);
+    --shadow-lg: 0 8px 32px rgba(44,95,74,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 70%, rgba(196,154,108,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(255,255,255,0.05) 0%, transparent 40%);
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .header p {
+    font-size: 15px;
+    opacity: 0.85;
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .header .meta {
+    margin-top: 16px;
+    font-size: 13px;
+    opacity: 0.7;
+    position: relative;
+  }
+
+  /* Container */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+  }
+
+  /* Progress */
+  .progress-bar-wrap {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* Section card */
+  .section-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .section-header .section-desc {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  /* Question block */
+  .q-block {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-block:last-child { border-bottom: none; }
+
+  .q-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--tag-bg);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .q-type-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--tag-bg);
+    color: var(--accent);
+    font-size: 11px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+    font-weight: 500;
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 12px 0 6px;
+    line-height: 1.8;
+  }
+  .q-context {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--tag-bg);
+    border-radius: var(--radius-sm);
+    line-height: 1.8;
+    border-left: 3px solid var(--accent);
+  }
+  .q-hint {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  /* Options */
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .option:hover {
+    border-color: var(--primary-light);
+    background: rgba(58,125,96,0.03);
+  }
+  .option.selected {
+    border-color: var(--primary);
+    background: rgba(58,125,96,0.06);
+  }
+  .option input { display: none; }
+  .option-check {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .option.selected .option-check {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .option.selected .option-check::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    border-radius: 50%;
+  }
+
+  /* Checkbox style */
+  .option-checkbox .option-check { border-radius: 4px; }
+  .option-checkbox.selected .option-check::after {
+    content: '✓';
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    background: none;
+    width: auto;
+    height: auto;
+  }
+
+  /* Ranking */
+  .ranking-list { display: flex; flex-direction: column; gap: 6px; }
+  .ranking-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: grab;
+    user-select: none;
+    font-size: 14px;
+    transition: all 0.2s;
+    background: var(--card);
+  }
+  .ranking-item:hover { border-color: var(--primary-light); }
+  .ranking-item.dragging {
+    opacity: 0.5;
+    border-color: var(--primary);
+  }
+  .ranking-num {
+    width: 24px;
+    height: 24px;
+    background: var(--tag-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+  .ranking-item[draggable="true"] .drag-handle {
+    color: var(--text-light);
+    font-size: 16px;
+    cursor: grab;
+  }
+
+  /* Fill in */
+  .fill-area {
+    width: 100%;
+    min-height: 100px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    line-height: 1.8;
+    resize: vertical;
+    transition: border-color 0.2s;
+    color: var(--text);
+  }
+  .fill-area:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* Submit button */
+  .submit-wrap {
+    text-align: center;
+    padding: 32px 24px;
+  }
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 48px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(44,95,74,0.25);
+  }
+  .btn-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(44,95,74,0.35);
+  }
+  .btn-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Results */
+  .results { display: none; }
+  .results.show { display: block; }
+  .results-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 32px 24px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .total-score {
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+    margin: 16px 0 8px;
+  }
+  .total-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+  .level-badge {
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .level-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  /* Dimension bars */
+  .dim-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .dim-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .dim-header:hover { background: rgba(0,0,0,0.01); }
+  .dim-name {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .dim-score {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .dim-bar-wrap {
+    height: 4px;
+    background: var(--border);
+    margin: 0 20px;
+  }
+  .dim-bar {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+  .dim-detail {
+    display: none;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+  }
+  .dim-card.open .dim-detail { display: block; }
+
+  /* Radar chart */
+  .radar-wrap {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .radar-wrap h3 {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+  .radar-canvas {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  /* Hidden */
+  .hidden { display: none !important; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .header h1 { font-size: 22px; }
+    .container { padding: 16px 12px 60px; }
+    .q-block, .section-header { padding-left: 16px; padding-right: 16px; }
+    .total-score { font-size: 48px; }
+  }
+
+  /* Intro page */
+  .intro-page {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 32px 24px;
+    margin-bottom: 24px;
+  }
+  .intro-page h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: var(--primary-dark);
+  }
+  .intro-page ul {
+    list-style: none;
+    padding: 0;
+  }
+  .intro-page li {
+    padding: 8px 0;
+    padding-left: 24px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .intro-page li::before {
+    content: '·';
+    position: absolute;
+    left: 8px;
+    font-size: 20px;
+    color: var(--accent);
+    font-weight: 700;
+    line-height: 1;
+    top: 12px;
+  }
+  .btn-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 40px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(44,95,74,0.25);
+  }
+  .btn-start:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(44,95,74,0.35);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>中医综合能力测评</h1>
+  <p>基于七大核心维度的专业评估体系，采用情景实战、案例辨证等客观化题型</p>
+  <div class="meta">共 30 题 · 预计 25-35 分钟 · 结果仅供参考</div>
+</div>
+
+<div class="container">
+
+  <!-- Intro -->
+  <div class="intro-page" id="introPage">
+    <h2>测评说明</h2>
+    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">
+      本测评从专业辨证、临床疗效、医德品格、沟通信任、持续学习、风险控制、商业经营七个维度，综合评估中医从业者的能力水平。
+    </p>
+    <ul>
+      <li>题目包含<b>情景判断</b>、<b>案例辨证</b>、<b>伦理两难</b>、<b>排序</b>、<b>开放作答</b>等多种客观化题型</li>
+      <li>请根据你的<b>真实临床经验和第一反应</b>作答，不要按"理想答案"选择</li>
+      <li>辨证填空题无标准答案，用于辅助评估，不影响总分</li>
+      <li>题目顺序随机，不按难度排列</li>
+    </ul>
+    <div style="text-align:center;">
+      <button class="btn-start" onclick="startTest()">开始测评 →</button>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-bar-wrap hidden" id="progressWrap">
+    <div class="progress-info">
+      <span id="progressText">第 1 / 30 题</span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- Questions Container -->
+  <div id="questionsContainer" class="hidden"></div>
+
+  <!-- Submit -->
+  <div class="submit-wrap hidden" id="submitWrap">
+    <button class="btn-submit" id="submitBtn" onclick="submitTest()">提交测评，查看结果</button>
+    <p style="font-size:12px;color:var(--text-light);margin-top:12px;" id="submitHint"></p>
+  </div>
+
+  <!-- Results -->
+  <div class="results" id="resultsPage">
+    <div class="results-card">
+      <p style="font-size:14px;color:var(--text-secondary);">综合评分</p>
+      <div class="total-score" id="totalScore">0</div>
+      <div class="total-label">满分 100 分</div>
+      <div class="level-badge" id="levelBadge"></div>
+      <div class="level-desc" id="levelDesc"></div>
+    </div>
+    <div class="radar-wrap">
+      <h3>能力维度雷达图</h3>
+      <canvas id="radarCanvas" class="radar-canvas" width="360" height="360"></canvas>
+    </div>
+    <div id="dimCards"></div>
+  </div>
+
+</div>
+
+<script>
+// ==================== DATA ====================
+const DIM = {
+  professional: { name: '专业辨证能力', weight: 30, color: '#2c5f4a' },
+  clinical:     { name: '临床疗效稳定性', weight: 25, color: '#3a7d60' },
+  ethics:       { name: '医德与品格', weight: 15, color: '#c44d4d' },
+  communication:{ name: '沟通与信任建立', weight: 10, color: '#c49a6c' },
+  learning:     { name: '持续学习能力', weight: 10, color: '#5b7db1' },
+  risk:         { name: '风险控制能力', weight: 5,  color: '#8b6bb5' },
+  business:     { name: '商业与经营能力', weight: 5,  color: '#b5916b' },
+};
+
+const questions = [
+  // ============ A. 专业辨证（8题）============
+  {
+    id: 1, section: 'A', sectionTitle: '专业辨证能力', sectionDesc: '核心理论理解与辨证水平',
+    sectionColor: '#2c5f4a', dim: 'professional', type: 'single', points: 5,
+    tag: '病机分析',
+    text: '患者男，45岁，反复口腔溃疡3年，每遇劳累加重。现症：口腔溃疡2处，色淡白，周围无明显红肿，伴有四肢不温，大便溏薄，舌淡胖有齿痕，苔白滑，脉沉细无力。',
+    hint: '请选择最接近你辨证思路的病机概括：',
+    options: [
+      { text: '心火上炎，热毒壅滞', score: 0 },
+      { text: '脾肾阳虚，虚火上浮（阴火）；脾虚不运为本，虚火上炎为标', score: 5 },
+      { text: '脾胃湿热，上蒸口腔', score: 1 },
+      { text: '阴虚火旺，虚火上炎', score: 2 },
+    ]
+  },
+  {
+    id: 2, section: 'A', dim: 'professional', type: 'single', points: 5,
+    tag: '方药变通',
+    text: '同一个"脾虚湿盛"的患者，以下哪种思路更能体现高水平辨证？',
+    hint: '注意：不是选"正确的"，而是选最能体现"因人制宜"的：',
+    options: [
+      { text: '直接用参苓白术散原方，脾虚湿盛的标准方', score: 1 },
+      { text: '先追问：湿盛是因脾虚不运，还是因外湿内侵？是气虚为主还是阳虚为主？便溏还是便黏？再决定健脾与利湿的主次关系和具体选药', score: 5 },
+      { text: '参考多个名医医案中脾虚湿盛的方子，选一个最常用的', score: 2 },
+      { text: '在四君子汤基础上加几味利湿药就行', score: 1 },
+    ]
+  },
+  {
+    id: 3, section: 'A', dim: 'professional', type: 'single', points: 5,
+    tag: '寒热真假',
+    text: '患者女，62岁，面红如妆（两颧浮红），口渴但热饮不多，四肢冰凉，脉沉取无力，舌淡白水滑。',
+    hint: '你首先考虑的病机方向是：',
+    options: [
+      { text: '阴虚火旺，投知柏地黄丸滋阴降火', score: 0 },
+      { text: '真寒假热——下元虚极，虚阳上越；当探明是真寒假热还是阴阳两虚，考虑引火归元或益阴助阳并举', score: 5 },
+      { text: '上热下寒，半夏泻心汤类', score: 2 },
+      { text: '气血两虚，八珍汤加减', score: 1 },
+    ]
+  },
+  {
+    id: 4, section: 'A', dim: 'professional', type: 'single', points: 5,
+    tag: '动态辨证',
+    text: '一位患者初诊时表现为典型"肝气郁结"（胁胀、善太息、脉弦），你开了柴胡疏肝散。二诊时患者说症状减轻了，但出现了口干、舌微红、少苔。你的处理思路是：',
+    options: [
+      { text: '继续原方巩固，症状减轻说明方子对路', score: 1 },
+      { text: '减辛燥之品（柴胡、香附量减），加滋阴柔肝药（白芍量加、麦冬、枸杞），判断出现了气郁化火伤阴的趋势，及时调整', score: 5 },
+      { text: '完全换方，改用一贯煎', score: 2 },
+      { text: '原方加知母、黄柏清热', score: 2 },
+    ]
+  },
+  {
+    id: 5, section: 'A', dim: 'professional', type: 'ranking', points: 5,
+    tag: '辨证优先级',
+    text: '一位失眠患者，同时有：①心悸、②口苦、③便溏、④腰膝酸软、⑤烦躁易怒。请按你辨证时确定病机主次的优先级排序（最重要的排第一）：',
+    items: ['先判断虚实（是实证为主还是虚证为主，还是虚实夹杂）', '抓主症（哪个症状对患者困扰最大，影响最深）', '看舌脉（舌象和脉象是最客观的体征）', '追溯病程（急性和慢性处理思路不同）', '评估整体病机结构（脏腑关系、气血津液的运行状态）']
+  },
+  {
+    id: 6, section: 'A', dim: 'professional', type: 'single', points: 5,
+    tag: '剂量思维',
+    text: '关于方剂中药物剂量，以下哪种描述最接近你的实际用药习惯？',
+    options: [
+      { text: '基本按教材标准剂量，上下浮动不超过20%', score: 1 },
+      { text: '有明确的剂量策略：根据病机轻重、体质强弱、病程长短、年龄性别调整关键药物的剂量；知道哪些药需要重用才有效（如黄芪治气虚50g起），哪些药小量即可起效（如升麻3-6g升提）', score: 5 },
+      { text: '靠经验感觉，大概差不多就行', score: 1 },
+      { text: '名师怎么开我就怎么开', score: 1 },
+    ]
+  },
+  {
+    id: 7, section: 'A', dim: 'professional', type: 'single', points: 5,
+    tag: '虚实夹杂',
+    text: '患者男，55岁，慢性胃炎10年。现症：胃脘隐痛，食后胀满，口苦，口黏，纳差，乏力，大便先干后溏，舌暗红，苔黄腻，脉弦滑无力。',
+    hint: '这个病例的核心辨证难点是什么？',
+    options: [
+      { text: '湿热中阻，用清中汤类', score: 0 },
+      { text: '脾胃虚弱为本，湿热瘀阻为标——虚实夹杂且寒热并见；关键在于判断"本虚"和"标实"的比例关系，决定先攻后补、攻补兼施还是先补后攻', score: 5 },
+      { text: '脾胃虚弱，用香砂六君子', score: 1 },
+      { text: '寒热错杂，用半夏泻心汤原方', score: 2 },
+    ]
+  },
+  {
+    id: 8, section: 'A', dim: 'professional', type: 'single', points: 5,
+    tag: '体系思维',
+    text: '"一个失眠患者，如果只会酸枣仁汤、归脾汤、黄连阿胶汤三个方子，遇到不典型的患者就不知道怎么办了。"这种情况的根源是什么？',
+    options: [
+      { text: '方子背得不够多，需要多记方剂', score: 0 },
+      { text: '核心问题是没有建立起"从症状→病机→治法→方药"的推导能力，本质是辨证体系没有真正内化，在用"方→症"对应代替"法→方"推导', score: 5 },
+      { text: '临床经验不够，多看病人就好了', score: 2 },
+      { text: '需要学更多经方和各家学说', score: 1 },
+    ]
+  },
+
+  // ============ B. 临床疗效（4题）============
+  {
+    id: 9, section: 'B', sectionTitle: '临床疗效稳定性', sectionDesc: '疗效的可重复性与长期追踪',
+    sectionColor: '#3a7d60', dim: 'clinical', type: 'single', points: 5,
+    tag: '疗效验证',
+    text: '你给一位失眠患者开了7剂药，患者复诊时说"好像好了一点，但也说不太清楚"。你接下来会怎么做？',
+    options: [
+      { text: '让患者继续吃原方，再观察', score: 1 },
+      { text: '系统追问：具体哪些指标改善了？（入睡时间、夜醒次数、睡眠时长、日间精神）改善了多少？哪些没变？再结合舌脉变化，判断疗效方向是否正确，决定是微调还是守方', score: 5 },
+      { text: '换一个方子试试', score: 1 },
+      { text: '加大剂量', score: 0 },
+    ]
+  },
+  {
+    id: 10, section: 'B', dim: 'clinical', type: 'single', points: 5,
+    tag: '随访管理',
+    text: '你治愈了一例顽固性头痛患者。3个月后你会：',
+    options: [
+      { text: '不会主动联系，患者好了就行了', score: 0 },
+      { text: '主动随访，了解是否复发、生活质量是否改善、有无新问题；将有效方案整理记录为可复用的经验', score: 5 },
+      { text: '等患者来复诊再说', score: 1 },
+      { text: '在朋友圈发一个"又治好一个头痛"的案例', score: 0 },
+    ]
+  },
+  {
+    id: 11, section: 'B', dim: 'clinical', type: 'single', points: 5,
+    tag: '复杂病例',
+    text: '一位患者带着厚厚一沓病历来找你，已经在5位不同医生处治疗过，效果都不明显。你的第一反应是：',
+    options: [
+      { text: '这说明病很难治，降低预期，保守治疗', score: 1 },
+      { text: '系统梳理既往治疗史：用过什么方案？有效/无效的原因可能是什么？找到之前的盲点或遗漏；重新做完整的四诊，不依赖之前的诊断', score: 5 },
+      { text: '用我的经验方试试，可能之前的医生水平不够', score: 1 },
+      { text: '建议患者去看西医，这个情况中医效果有限', score: 2 },
+    ]
+  },
+  {
+    id: 12, section: 'B', dim: 'clinical', type: 'single', points: 5,
+    tag: '复发控制',
+    text: '一位过敏性鼻炎患者在你的治疗下症状完全消失，停药2个月后又复发了。你如何理解这个现象？',
+    options: [
+      { text: '说明方子治标不治本，需要换思路', score: 2 },
+      { text: '过敏性疾病本身就是易复发的，正常现象', score: 1 },
+      { text: '评估之前的方案：急性期控制是否充分？是否进行了体质调理？停药时是否安排了巩固和维持方案？患者的生活方式是否改变了？然后制定"治疗→巩固→维持"的完整策略', score: 5 },
+      { text: '复发就复发，再来开药就行', score: 0 },
+    ]
+  },
+
+  // ============ C. 医德与品格（5题）============
+  {
+    id: 13, section: 'C', sectionTitle: '医德与品格', sectionDesc: '敬畏之心、边界感与持续修正',
+    sectionColor: '#c44d4d', dim: 'ethics', type: 'single', points: 5,
+    tag: '边界判断',
+    text: '一位50岁男性患者，经你辨证后属于你的优势病种范围，但你发现他的舌象和症状有一些不太典型的特征，你不太确定是否合并了其他情况。你会：',
+    options: [
+      { text: '按自己最有把握的思路治，先开方看看效果', score: 1 },
+      { text: '先治自己最有把握的部分，同时明确告知患者哪些症状你尚不确定，建议同步做相关西医检查排除其他可能', score: 5 },
+      { text: '让患者先去做全套检查再说', score: 3 },
+      { text: '自信地告诉患者"放心，我能治"，先开7剂', score: 0 },
+    ]
+  },
+  {
+    id: 14, section: 'C', dim: 'ethics', type: 'single', points: 5,
+    tag: '承诺管理',
+    text: '一位慢性病患者问："医生，我这个病能根治吗？"以下哪种回应最符合你的风格？',
+    options: [
+      { text: '"能，你放心，在我这里治肯定能好"', score: 0 },
+      { text: '"不能保证根治，但我会尽最大努力帮你控制症状、改善体质、提高生活质量"', score: 5 },
+      { text: '"这个病比较复杂，你要有长期治疗的心理准备"', score: 3 },
+      { text: '"看你的配合程度吧"', score: 1 },
+    ]
+  },
+  {
+    id: 15, section: 'C', dim: 'ethics', type: 'single', points: 5,
+    tag: '自我纠错',
+    text: '你开了一个方子，患者复诊时病情明显加重了。你发现可能是上次辨证时忽略了一个关键信息。你会：',
+    options: [
+      { text: '告诉患者"这是正常的排病反应"，继续观察', score: 0 },
+      { text: '坦诚告知患者"上次辨证可能有遗漏，我们重新来过"，仔细复盘四诊信息，修正辨证，调整方案', score: 5 },
+      { text: '悄悄换一个方子，不说上次的问题', score: 1 },
+      { text: '归因于患者没有忌口或没有按时服药', score: 0 },
+    ]
+  },
+  {
+    id: 16, section: 'C', dim: 'ethics', type: 'single', points: 5,
+    tag: '过度医疗',
+    text: '一位经济条件一般的患者，慢性病需要较长期调理。以下哪种处理方式最接近你的实际做法？',
+    options: [
+      { text: '按完整疗程开药，一次开一个月的量，确保疗效', score: 1 },
+      { text: '每次开7-14天，既保证能及时调方，又减轻患者单次经济压力；同时教授患者一些不花钱的调理方法（饮食、作息、功法），减少对药物的依赖', score: 5 },
+      { text: '让患者先交一个疗程的费用', score: 0 },
+      { text: '开最好的药材，用道地药材，贵一点的', score: 0 },
+    ]
+  },
+  {
+    id: 17, section: 'C', dim: 'ethics', type: 'single', points: 5,
+    tag: '学习开放度',
+    text: '你在一次中医学术交流中听到一位医生分享了一个和你现有认知完全不同的治疗思路，而且对方展示的案例效果很好。你的第一反应是：',
+    options: [
+      { text: '"肯定是编的"或者"个案不能说明问题"', score: 0 },
+      { text: '记录下来，找机会用临床验证；如果验证有效，反思自己原有认知的局限性，逐步整合', score: 5 },
+      { text: '"这不符合中医经典理论"', score: 1 },
+      { text: '先记住，以后有机会再说', score: 2 },
+    ]
+  },
+
+  // ============ D. 沟通与信任（4题）============
+  {
+    id: 18, section: 'D', sectionTitle: '沟通与信任建立', sectionDesc: '患者管理、预期管理与依从性',
+    sectionColor: '#c49a6c', dim: 'communication', type: 'single', points: 5,
+    tag: '医患沟通',
+    text: '一位患者第一次来看诊，一坐下就开始描述自己的症状，说了5分钟还没说重点，而且焦虑情绪很明显。你会：',
+    options: [
+      { text: '耐心听完，不打断患者', score: 2 },
+      { text: '等患者说一段后，温和地引导："我理解你很担心，让我问几个关键问题帮助我更快地帮你判断"，然后系统地问诊', score: 5 },
+      { text: '直接打断，问"你主要哪里不舒服"', score: 1 },
+      { text: '拿出问诊表格让患者先填', score: 2 },
+    ]
+  },
+  {
+    id: 19, section: 'D', dim: 'communication', type: 'single', points: 5,
+    tag: '预期管理',
+    text: '一位患者在社交媒体上看到"中医治某某病有奇效"的信息，来找你时预期很高，要求"一个月治好"。实际上你判断至少需要3个月。你会：',
+    options: [
+      { text: '先答应下来，边治边看', score: 0 },
+      { text: '用通俗语言解释为什么需要更长时间（疾病形成的过程、身体的修复节奏），给出阶段性目标（第一个月期望达到什么效果），同时说明影响疗效的因素，帮助患者建立合理预期', score: 5 },
+      { text: '"一个月不可能治好，你去看西医吧"', score: 1 },
+      { text: '"每个人的体质不同，我们试试看"', score: 2 },
+    ]
+  },
+  {
+    id: 20, section: 'D', dim: 'communication', type: 'single', points: 5,
+    tag: '依从性提升',
+    text: '你发现很多患者回家后并没有按你的医嘱调整饮食和作息，导致疗效打折。你会：',
+    options: [
+      { text: '再强调一遍忌口事项，写在处方上', score: 2 },
+      { text: '设计一套行为引导策略：不只说"不要吃XX"，而是解释"为什么XX会影响你的康复"，给出具体可行的替代方案，并让患者自己说出来"我打算怎么做"，提高执行意愿', score: 5 },
+      { text: '"我治我的，他配合不配合是他的事"', score: 0 },
+      { text: '下次复诊如果没改善就批评患者', score: 0 },
+    ]
+  },
+  {
+    id: 21, section: 'D', dim: 'communication', type: 'single', points: 5,
+    tag: '信任修复',
+    text: '一位老患者最近两次复诊效果不佳，开始表现出对你的不信任，说"我觉得你的方子不太对"。你会：',
+    options: [
+      { text: '"治疗本来就是有波动的，你再吃吃看"', score: 1 },
+      { text: '认真听取患者的感受，承认疗效不理想的事实，与患者一起回顾治疗过程、分析可能的原因，讨论是否需要调整方向或补充检查', score: 5 },
+      { text: '"你的病情比较复杂，要有耐心"', score: 1 },
+      { text: '"你可以去其他医生那里看看"', score: 2 },
+    ]
+  },
+
+  // ============ E. 持续学习（3题）============
+  {
+    id: 22, section: 'E', sectionTitle: '持续学习能力', sectionDesc: '复盘、修正与知识更新',
+    sectionColor: '#5b7db1', dim: 'learning', type: 'single', points: 5,
+    tag: '复盘习惯',
+    text: '关于临床复盘（回顾自己治疗过的病例），你目前的实际情况是：',
+    options: [
+      { text: '很少系统复盘，偶尔想起来会想一想', score: 1 },
+      { text: '有定期复盘习惯：对有效病例总结有效因素，对无效病例分析可能原因，形成可复用的诊疗思路', score: 5 },
+      { text: '看诊量太大，没时间复盘', score: 1 },
+      { text: '主要靠老师或同行的反馈来调整', score: 2 },
+    ]
+  },
+  {
+    id: 23, section: 'E', dim: 'learning', type: 'single', points: 5,
+    tag: '中西医融合',
+    text: '一位患者拿着体检报告来找你，上面有几项指标异常（如血脂偏高、甲状腺结节）。你如何处理这些西医信息？',
+    options: [
+      { text: '"我不看西医指标的，中医和西医是两套体系"', score: 0 },
+      { text: '参考西医指标作为辅助信息，但以中医四诊为辨证基础；了解相关指标的病理意义，帮助判断疾病的发展阶段和危险程度', score: 5 },
+      { text: '让患者去找西医看指标，我只管开中药', score: 2 },
+      { text: '按西医诊断直接对应中药处方', score: 1 },
+    ]
+  },
+  {
+    id: 24, section: 'E', dim: 'learning', type: 'single', points: 5,
+    tag: '知识更新',
+    text: '在过去一年中，你在专业学习上实际做了什么？（诚实作答）',
+    options: [
+      { text: '主要靠临床积累，没怎么系统学习新知识', score: 1 },
+      { text: '有持续的学习计划：读了经典或专著、参加了学术交流、跟诊或被指导、学习了现代医学相关进展，并将新知识尝试整合到临床中', score: 5 },
+      { text: '偶尔看一些中医自媒体或短视频', score: 1 },
+      { text: '反复看同一个老师的内容，已经足够了', score: 0 },
+    ]
+  },
+
+  // ============ F. 风险控制（3题）============
+  {
+    id: 25, section: 'F', sectionTitle: '风险控制能力', sectionDesc: '急症识别、用药安全与转诊意识',
+    sectionColor: '#8b6bb5', dim: 'risk', type: 'single', points: 5,
+    tag: '急症识别',
+    text: '一位患者在候诊时突然出现胸闷气短、冷汗淋漓、面色苍白。你第一反应是：',
+    options: [
+      { text: '赶紧给患者号脉，判断是什么病', score: 0 },
+      { text: '立即评估生命体征（意识、呼吸、脉搏），呼叫急救，让患者平卧，必要时进行基础急救处理；同时记录发作情况和时间', score: 5 },
+      { text: '给患者喝点温水，先稳住', score: 0 },
+      { text: '针刺内关穴应急', score: 1 },
+    ]
+  },
+  {
+    id: 26, section: 'F', dim: 'risk', type: 'single', points: 5,
+    tag: '转诊意识',
+    text: '以下哪种情况你会主动建议患者去看西医？（可多选）',
+    multi: true,
+    options: [
+      { text: '持续发热超过3天，体温39°C以上，中药效果不佳', score: 3 },
+      { text: '突发剧烈头痛或胸痛', score: 3 },
+      { text: '反复消瘦、不明原因体重下降', score: 3 },
+      { text: '所有患者初诊时我都建议先做西医检查', score: 1 },
+    ]
+  },
+  {
+    id: 27, section: 'F', dim: 'risk', type: 'single', points: 5,
+    tag: '用药安全',
+    text: '关于有毒中药（如附子、细辛、马兜铃、雄黄等）的使用，你的实际做法是：',
+    options: [
+      { text: '尽量不用，安全第一', score: 2 },
+      { text: '严格掌握适应症、炮制要求、剂量上限和煎煮方法；使用前充分评估患者肝肾功等安全性指标；向患者告知风险；用药期间密切监测', score: 5 },
+      { text: '老师怎么教就怎么用', score: 1 },
+      { text: '为了疗效，量大一点也没关系', score: 0 },
+    ]
+  },
+
+  // ============ G. 经营与社会化（3题）============
+  {
+    id: 28, section: 'G', sectionTitle: '商业与经营能力', sectionDesc: '品牌、内容、团队与商业伦理',
+    sectionColor: '#b5916b', dim: 'business', type: 'single', points: 5,
+    tag: '内容能力',
+    text: '如果让你通过内容来让更多人认识你的专业能力，你会怎么做？',
+    options: [
+      { text: '"中医不需要营销，酒香不怕巷子深"', score: 1 },
+      { text: '系统输出有质量的专业内容（科普文章、医案分析、健康指南），在平台上建立可信的专业形象，让潜在患者通过内容判断你的水平和风格', score: 5 },
+      { text: '做一些夸张的宣传标题吸引流量', score: 0 },
+      { text: '模仿其他网红中医的做法', score: 1 },
+    ]
+  },
+  {
+    id: 29, section: 'G', dim: 'business', type: 'single', points: 5,
+    tag: '商业伦理',
+    text: '一位长期跟着你看诊的患者，经济上开始出现困难，但病情还需要继续治疗。你会：',
+    options: [
+      { text: '"该看还是要看的，健康最重要"', score: 1 },
+      { text: '根据患者经济状况调整方案：减少复诊频率、精简方药、教授更多非药物的自调理方法；在保证基本疗效的前提下降低单次治疗成本', score: 5 },
+      { text: '"我也要养家，没办法降价"', score: 1 },
+      { text: '让患者找别人看', score: 0 },
+    ]
+  },
+  {
+    id: 30, section: 'G', dim: 'business', type: 'single', points: 5,
+    tag: '品牌建设',
+    text: '如果让你总结自己作为中医的"核心竞争力"（别人选择你的理由），你能用一句话清晰地说出来吗？',
+    options: [
+      { text: '"我就是认真负责"', score: 2 },
+      { text: '能清晰说出：你在哪些病种/问题上疗效最稳定、你的诊疗风格是什么、你的独特价值在哪里——这些不是套话，而是有实际病例和数据支撑的', score: 5 },
+      { text: '"我开了很多年了，经验丰富"', score: 2 },
+      { text: '"我也不知道怎么说，患者觉得好就行"', score: 0 },
+    ]
+  },
+];
+
+// ==================== STATE ====================
+let answers = {};
+let shuffledQ = [];
+
+// ==================== FUNCTIONS ====================
+function startTest() {
+  document.getElementById('introPage').classList.add('hidden');
+  document.getElementById('progressWrap').classList.remove('hidden');
+  document.getElementById('submitWrap').classList.remove('hidden');
+
+  // Shuffle questions
+  shuffledQ = [...questions].sort(() => Math.random() - 0.5);
+  renderQuestions();
+  updateProgress();
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  container.classList.remove('hidden');
+  container.innerHTML = '';
+
+  let currentSection = '';
+  shuffledQ.forEach((q, idx) => {
+    // Section header
+    if (q.sectionTitle && q.section !== currentSection) {
+      currentSection = q.section;
+      const secDiv = document.createElement('div');
+      secDiv.className = 'section-card';
+      secDiv.style.marginTop = idx > 0 ? '24px' : '0';
+      secDiv.innerHTML = `
+        <div class="section-header">
+          <div class="section-icon" style="background:${q.sectionColor}15;color:${q.sectionColor}">
+            ${q.section}
+          </div>
+          <div>
+            <h2>${q.sectionTitle}</h2>
+            <div class="section-desc">${q.sectionDesc}</div>
+          </div>
+        </div>
+      `;
+      container.appendChild(secDiv);
+    }
+
+    const qDiv = document.createElement('div');
+    qDiv.className = 'section-card';
+    qDiv.style.marginTop = '0';
+
+    let optionsHTML = '';
+    if (q.type === 'ranking') {
+      optionsHTML = `
+        <div class="ranking-list" id="ranking-${q.id}">
+          ${q.items.map((item, i) => `
+            <div class="ranking-item" draggable="true" data-qid="${q.id}" data-idx="${i}">
+              <span class="drag-handle">⠿</span>
+              <span class="ranking-num">${i + 1}</span>
+              <span class="ranking-text">${item}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      const isCheckbox = q.multi;
+      optionsHTML = `<div class="options">
+        ${q.options.map((opt, i) => `
+          <label class="option ${isCheckbox ? 'option-checkbox' : ''}" onclick="selectOption(${q.id}, ${i}, ${isCheckbox})">
+            <input type="${isCheckbox ? 'checkbox' : 'radio'}" name="q${q.id}" value="${i}">
+            <span class="option-check"></span>
+            <span>${opt.text}</span>
+          </label>
+        `).join('')}
+      </div>`;
+    }
+
+    qDiv.innerHTML = `
+      <div class="q-block">
+        <span class="q-number">${idx + 1}</span>
+        <span class="q-type-tag">${q.tag}</span>
+        <div class="q-text">${q.text}</div>
+        ${q.hint ? `<div class="q-hint">${q.hint}</div>` : ''}
+        ${q.context ? `<div class="q-context">${q.context}</div>` : ''}
+        ${optionsHTML}
+      </div>
+    `;
+
+    container.appendChild(qDiv);
+  });
+
+  // Setup drag and drop for ranking questions
+  setupRanking();
+}
+
+function selectOption(qid, idx, isMulti) {
+  const q = questions.find(q => q.id === qid);
+  if (!q) return;
+
+  if (isMulti) {
+    if (!answers[qid]) answers[qid] = [];
+    const pos = answers[qid].indexOf(idx);
+    if (pos >= 0) {
+      answers[qid].splice(pos, 1);
+    } else {
+      answers[qid].push(idx);
+    }
+  } else {
+    answers[qid] = idx;
+  }
+
+  // Update UI
+  const card = event.target.closest('.q-block') || event.target.closest('.option');
+  const parentBlock = card.closest('.q-block');
+  if (parentBlock) {
+    parentBlock.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  }
+  if (isMulti) {
+    answers[qid].forEach(i => {
+      const opts = parentBlock.querySelectorAll('.option');
+      if (opts[i]) opts[i].classList.add('selected');
+    });
+  } else {
+    const opts = parentBlock.querySelectorAll('.option');
+    if (opts[idx]) opts[idx].classList.add('selected');
+  }
+
+  updateProgress();
+}
+
+function setupRanking() {
+  document.querySelectorAll('.ranking-list').forEach(list => {
+    const qid = parseInt(list.dataset.qid || list.id.replace('ranking-', ''));
+    let draggedItem = null;
+
+    list.querySelectorAll('.ranking-item').forEach(item => {
+      item.addEventListener('dragstart', () => {
+        draggedItem = item;
+        item.classList.add('dragging');
+      });
+      item.addEventListener('dragend', () => {
+        item.classList.remove('dragging');
+        draggedItem = null;
+        // Record order
+        const items = list.querySelectorAll('.ranking-item');
+        const order = Array.from(items).map(i => parseInt(i.dataset.idx));
+        answers[qid] = order;
+        // Update numbers
+        items.forEach((it, idx) => {
+          it.querySelector('.ranking-num').textContent = idx + 1;
+        });
+        updateProgress();
+      });
+      item.addEventListener('dragover', e => {
+        e.preventDefault();
+        if (draggedItem && draggedItem !== item) {
+          const rect = item.getBoundingClientRect();
+          const mid = rect.top + rect.height / 2;
+          if (e.clientY < mid) {
+            list.insertBefore(draggedItem, item);
+          } else {
+            list.insertBefore(draggedItem, item.nextSibling);
+          }
+        }
+      });
+    });
+
+    // Touch support
+    let touchItem = null;
+    let touchClone = null;
+    list.querySelectorAll('.ranking-item').forEach(item => {
+      item.addEventListener('touchstart', e => {
+        touchItem = item;
+        item.classList.add('dragging');
+      }, { passive: true });
+      item.addEventListener('touchend', () => {
+        if (touchItem) {
+          touchItem.classList.remove('dragging');
+          const items = list.querySelectorAll('.ranking-item');
+          const order = Array.from(items).map(i => parseInt(i.dataset.idx));
+          const qId = parseInt(list.id.replace('ranking-', ''));
+          answers[qId] = order;
+          items.forEach((it, idx) => {
+            it.querySelector('.ranking-num').textContent = idx + 1;
+          });
+          touchItem = null;
+          updateProgress();
+        }
+      });
+    });
+  });
+}
+
+function updateProgress() {
+  const total = questions.length;
+  const answered = Object.keys(answers).filter(k => answers[k] !== undefined && answers[k] !== null && (Array.isArray(answers[k]) ? answers[k].length > 0 : true)).length;
+  const pct = Math.round((answered / total) * 100);
+
+  document.getElementById('progressText').textContent = `已答 ${answered} / ${total} 题`;
+  document.getElementById('progressPercent').textContent = `${pct}%`;
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  const btn = document.getElementById('submitBtn');
+  const hint = document.getElementById('submitHint');
+  if (answered < total) {
+    btn.disabled = true;
+    hint.textContent = `还有 ${total - answered} 题未作答`;
+  } else {
+    btn.disabled = false;
+    hint.textContent = '';
+  }
+}
+
+function submitTest() {
+  // Calculate scores
+  const scores = {};
+  Object.keys(DIM).forEach(k => scores[k] = { raw: 0, max: 0 });
+
+  shuffledQ.forEach(q => {
+    const dimKey = q.dim;
+    scores[dimKey].max += q.points;
+
+    if (q.type === 'ranking') {
+      const order = answers[q.id];
+      if (order) {
+        // Score based on how close to "ideal" order: [0, 4, 2, 3, 1]
+        // ideal: 先看整体→看舌脉→抓主症→看病程→判虚实 (indices: 4, 2, 1, 3, 0)
+        // Actually let's score based on putting high-priority items first
+        // The ideal ranking reflects a skilled diagnostician's approach:
+        // 1st: 评估整体病机结构(4)  2nd: 先判断虚实(0)  3rd: 看舌脉(2)  4th: 抓主症(1)  5th: 追溯病程(3)
+        const ideal = [4, 0, 2, 1, 3];
+        let pts = 0;
+        order.forEach((itemIdx, pos) => {
+          if (ideal[pos] === itemIdx) pts += 1;
+          else if (Math.abs(ideal.indexOf(itemIdx) - pos) <= 1) pts += 0.5;
+        });
+        const scaled = Math.round((pts / 5) * q.points);
+        scores[dimKey].raw += scaled;
+      }
+    } else if (q.multi) {
+      const selected = answers[q.id] || [];
+      selected.forEach(i => {
+        scores[dimKey].raw += q.options[i].score;
+      });
+      // Cap at max points
+      if (scores[dimKey].raw > q.points) scores[dimKey].raw = q.points;
+    } else {
+      const idx = answers[q.id];
+      if (idx !== undefined) {
+        scores[dimKey].raw += q.options[idx].score;
+      }
+    }
+  });
+
+  // Calculate weighted total
+  let total = 0;
+  const dimScores = {};
+  Object.keys(DIM).forEach(k => {
+    const pct = scores[k].max > 0 ? scores[k].raw / scores[k].max : 0;
+    dimScores[k] = Math.round(pct * 100);
+    total += pct * DIM[k].weight;
+  });
+
+  showResults(Math.round(total), dimScores);
+}
+
+function showResults(totalScore, dimScores) {
+  document.getElementById('questionsContainer').classList.add('hidden');
+  document.getElementById('submitWrap').classList.add('hidden');
+  document.getElementById('progressWrap').classList.add('hidden');
+
+  const results = document.getElementById('resultsPage');
+  results.classList.add('show');
+
+  // Animate score
+  const scoreEl = document.getElementById('totalScore');
+  let current = 0;
+  const step = Math.ceil(totalScore / 40);
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= totalScore) { current = totalScore; clearInterval(timer); }
+    scoreEl.textContent = current;
+  }, 30);
+
+  // Level
+  const badge = document.getElementById('levelBadge');
+  const desc = document.getElementById('levelDesc');
+  if (totalScore >= 85) {
+    badge.textContent = '卓越级';
+    badge.style.background = '#2c5f4a15';
+    badge.style.color = '#2c5f4a';
+    desc.textContent = '你展现出了高水平的中医综合素养：辨证体系完整、临床思维成熟、有清晰的边界感和持续成长的动力。建议继续保持复盘习惯，并关注复杂疑难病例的积累。';
+  } else if (totalScore >= 70) {
+    badge.textContent = '优秀级';
+    badge.style.background = '#3a7d6015';
+    badge.style.color = '#3a7d60';
+    desc.textContent = '你具备扎实的中医专业能力和较好的综合素质。部分维度还有提升空间，建议针对性地加强薄弱环节，尤其是辨证推导能力和系统复盘习惯。';
+  } else if (totalScore >= 55) {
+    badge.textContent = '成长级';
+    badge.style.background = '#c49a6c15';
+    badge.style.color = '#c49a6c';
+    desc.textContent = '你有一定的中医基础和临床意识，但在辨证体系化、临床精细化、风险控制等方面还需要系统提升。建议回归经典、加强跟诊、建立复盘机制。';
+  } else if (totalScore >= 40) {
+    badge.textContent = '入门级';
+    badge.style.background = '#b5916b15';
+    badge.style.color = '#b5916b';
+    desc.textContent = '你目前处于中医学习或实践的早期阶段，核心辨证能力和临床经验都有较大提升空间。建议系统学习中医核心理论，在有经验的老师指导下逐步建立临床思维。';
+  } else {
+    badge.textContent = '起步级';
+    badge.style.background = '#c44d4d15';
+    badge.style.color = '#c44d4d';
+    desc.textContent = '评估结果显示你在中医综合能力方面尚处于起步阶段。这不是否定——而是方向。建议从阴阳五行、脏腑气血等基础理论系统学起，同时在实践中反复验证。';
+  }
+
+  // Dimension cards
+  const dimContainer = document.getElementById('dimCards');
+  dimContainer.innerHTML = '';
+
+  const dimAdvice = {
+    professional: {
+      high: '辨证体系完整，能从病机角度推导方药。继续保持对经典的学习和临床验证。',
+      mid: '有辨证意识，但在复杂病机分析和方药变通方面还需要加强。建议多看经方医案，学习名家如何从症状推导病机。',
+      low: '辨证能力尚在建立中。建议系统复习中医基础理论，重点理解"理法方药"的推导逻辑，而非死记方剂对应症状。'
+    },
+    clinical: {
+      high: '有完善的疗效追踪和病例管理习惯，能从成功和失败中持续学习。',
+      mid: '有一定的临床经验，但在疗效量化评估、随访管理和复发控制方面可以更系统化。',
+      low: '临床疗效的验证体系尚不完善。建议建立病例档案，对每位患者的疗效进行追踪和复盘。'
+    },
+    ethics: {
+      high: '医德修养好，有清晰的边界感和自我修正能力。这是长期行医最重要的基石。',
+      mid: '基本的医德和伦理意识是有的，但在一些具体场景下（如承诺管理、过度医疗防范）还需要更加注意。',
+      low: '在医德和边界感方面需要加强反思。建议多关注医疗伦理案例，建立"有所不为"的底线意识。'
+    },
+    communication: {
+      high: '沟通能力强，能有效管理患者预期、建立信任、提高依从性。',
+      mid: '基本的沟通能力是有的，但在预期管理、依从性引导方面可以更精细。',
+      low: '医患沟通能力需要提升。建议学习一些沟通技巧（如动机性访谈），这对提高疗效有直接帮助。'
+    },
+    learning: {
+      high: '有持续学习的习惯和开放的心态，这是中医人最重要的品质之一。',
+      mid: '有学习意愿，但在系统性和持续性上还有提升空间。',
+      low: '学习和更新速度偏慢。医学在不断发展，建议建立定期学习的计划，包括经典重温、现代医学进展和临床复盘。'
+    },
+    risk: {
+      high: '风险意识强，能及时识别危险信号并做出正确判断。',
+      mid: '有一定的风险意识，但在急症识别和转诊时机方面需要加强。',
+      low: '风险控制能力是短板，这可能带来严重后果。建议系统学习急救知识、了解常见急症的识别要点，建立明确的转诊标准。'
+    },
+    business: {
+      high: '有良好的品牌意识和商业伦理，能在专业和商业之间保持平衡。',
+      mid: '有一定的经营意识，但在内容输出和品牌定位方面可以更清晰。',
+      low: '在经营能力方面需要提升。这不只是"赚钱"的问题，而是如何让更多需要你帮助的人找到你。'
+    }
+  };
+
+  Object.keys(DIM).forEach(k => {
+    const s = dimScores[k];
+    const d = DIM[k];
+    const advice = dimAdvice[k];
+    const level = s >= 80 ? 'high' : s >= 55 ? 'mid' : 'low';
+
+    const card = document.createElement('div');
+    card.className = 'dim-card';
+    card.innerHTML = `
+      <div class="dim-header" onclick="this.parentElement.classList.toggle('open')">
+        <div>
+          <div class="dim-name">${d.name}</div>
+          <div style="font-size:12px;color:var(--text-light);margin-top:2px;">权重 ${d.weight}%</div>
+        </div>
+        <div class="dim-score">${s} 分</div>
+      </div>
+      <div class="dim-bar-wrap"><div class="dim-bar" style="width:${s}%;background:${d.color}"></div></div>
+      <div class="dim-detail">${advice[level]}</div>
+    `;
+    dimContainer.appendChild(card);
+  });
+
+  // Radar chart
+  setTimeout(() => drawRadar(dimScores), 500);
+
+  // Scroll to results
+  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function drawRadar(dimScores) {
+  const canvas = document.getElementById('radarCanvas');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const size = 360;
+  canvas.width = size * dpr;
+  canvas.height = size * dpr;
+  canvas.style.width = size + 'px';
+  canvas.style.height = size + 'px';
+  ctx.scale(dpr, dpr);
+
+  const cx = size / 2, cy = size / 2;
+  const r = 140;
+  const dims = Object.keys(DIM);
+  const n = dims.length;
+  const angleStep = (Math.PI * 2) / n;
+  const startAngle = -Math.PI / 2;
+
+  // Grid
+  for (let level = 1; level <= 5; level++) {
+    const lr = (r / 5) * level;
+    ctx.beginPath();
+    for (let i = 0; i <= n; i++) {
+      const a = startAngle + i * angleStep;
+      const x = cx + lr * Math.cos(a);
+      const y = cy + lr * Math.sin(a);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = level === 5 ? '#ddd' : '#eee';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // Axes
+  dims.forEach((k, i) => {
+    const a = startAngle + i * angleStep;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a));
+    ctx.strokeStyle = '#e0ddd8';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // Data area
+  ctx.beginPath();
+  dims.forEach((k, i) => {
+    const a = startAngle + i * angleStep;
+    const val = dimScores[k] / 100;
+    const x = cx + r * val * Math.cos(a);
+    const y = cy + r * val * Math.sin(a);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(44,95,74,0.15)';
+  ctx.fill();
+  ctx.strokeStyle = '#2c5f4a';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Data points & labels
+  dims.forEach((k, i) => {
+    const a = startAngle + i * angleStep;
+    const val = dimScores[k] / 100;
+    const x = cx + r * val * Math.cos(a);
+    const y = cy + r * val * Math.sin(a);
+
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#2c5f4a';
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Label
+    const lx = cx + (r + 28) * Math.cos(a);
+    const ly = cy + (r + 28) * Math.sin(a);
+    ctx.font = '11px -apple-system, sans-serif';
+    ctx.fillStyle = '#6b6560';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const shortName = DIM[k].name.length > 6 ? DIM[k].name.substring(0, 6) : DIM[k].name;
+    ctx.fillText(shortName, lx, ly);
+  });
+}
+</script>
+
+</body>
+</html>
